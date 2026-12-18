@@ -1,11 +1,11 @@
 /* Offline support: app files load from cache, and map tiles you have viewed are kept. */
-const APP = 'caddy-app-v1';
+const APP = 'caddy-app-v2';
 const TILES = 'caddy-tiles-v1';
 const FILES = ['./', 'index.html', 'styles.css', 'lib.js', 'store.js', 'app.js', 'hole.js', 'boot.js', 'manifest.webmanifest',
   'vendor/leaflet.js', 'vendor/leaflet.css', 'vendor/images/layers.png', 'vendor/images/marker-icon.png', 'icons/icon-192.png', 'icons/icon-180.png'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(APP).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(APP).then(c => Promise.all(FILES.map(f => c.add(f).catch(() => {})))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== APP && k !== TILES).map(k => caches.delete(k)))).then(() => self.clients.claim()));

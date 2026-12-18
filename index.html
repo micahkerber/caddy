@@ -12,10 +12,11 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" href="icons/icon-192.png">
-<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="vendor/leaflet.css" onerror="this.onerror=null;this.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css'">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<div id="errbar" hidden></div>
 <main id="view"></main>
 <nav id="tabs">
   <button data-act="tab" data-tab="play" class="on"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 100 6 3 3 0 000-6zM9 21l1-7-2-3 4-2 4 2-2 3 1 7"/></svg>Play</button>
@@ -28,10 +29,12 @@
 <div id="sheetwrap" hidden><div id="scrim" data-act="closeSheet"></div><div id="sheet"></div></div>
 <div id="toast" hidden></div>
 <script src="vendor/leaflet.js"></script>
+<script>window.L||document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"><\/script>')</script>
 <script src="lib.js"></script>
 <script src="store.js"></script>
 <script src="app.js"></script>
 <script src="hole.js"></script>
 <script src="boot.js"></script>
+<script>addEventListener("error",function(e){var b=document.getElementById("errbar");if(b){b.hidden=false;b.textContent="Error: "+(e.message||"unknown")+" ("+String(e.filename||"").split("/").pop()+":"+e.lineno+")";}});</script>
 </body>
 </html>

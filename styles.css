@@ -116,3 +116,5 @@ body.holeopen #tabs{display:none}
 .tgt{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.25);border:3px solid #fff;box-shadow:0 0 5px rgba(0,0,0,.7)}
 .shotdot{width:20px;height:20px;border-radius:50%;background:var(--y);color:#222;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid #222}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+#errbar{position:fixed;left:8px;right:8px;top:calc(var(--sat) + 4px);z-index:400;background:#b3261e;color:#fff;font-size:12px;padding:8px 10px;border-radius:8px}#errbar[hidden]{display:none}

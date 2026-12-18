@@ -16,6 +16,10 @@ function icon(html, size, cls) { return L.divIcon({ className: cls || '', html, 
 
 /* ---------- open / close ---------- */
 function openHole(o) {
+  if (typeof L === 'undefined') {
+    toast('The map library did not load. Check your connection, then reload the app.');
+    return;
+  }
   Object.assign(HS, { mode: o.mode, courseId: o.courseId, n: o.n, roundId: o.roundId || null, target: null, tool: 'tee', wx: null, elev: null });
   document.body.classList.add('holeopen');
   const el = $('#hole');
