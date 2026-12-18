@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Caddy</title>
+<meta name="theme-color" content="#fdfaf4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Caddy">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="view"></main>
+<nav id="tabs">
+  <button data-act="tab" data-tab="play" class="on"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 100 6 3 3 0 000-6zM9 21l1-7-2-3 4-2 4 2-2 3 1 7"/></svg>Play</button>
+  <button data-act="tab" data-tab="courses"><svg viewBox="0 0 24 24"><path d="M4 20V5l9 3-9 3M4 20h16"/></svg>Courses</button>
+  <button data-act="tab" data-tab="bag"><svg viewBox="0 0 24 24"><path d="M8 21l-1-14h10l-1 14zM9 7V4h6v3"/></svg>Bag</button>
+  <button data-act="tab" data-tab="stats"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Stats</button>
+  <button data-act="tab" data-tab="more"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>More</button>
+</nav>
+<div id="hole" hidden></div>
+<div id="sheetwrap" hidden><div id="scrim" data-act="closeSheet"></div><div id="sheet"></div></div>
+<div id="toast" hidden></div>
+<script src="vendor/leaflet.js"></script>
+<script src="lib.js"></script>
+<script src="store.js"></script>
+<script src="app.js"></script>
+<script src="hole.js"></script>
+<script src="boot.js"></script>
+</body>
+</html>
