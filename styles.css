@@ -118,3 +118,4 @@ body.holeopen #tabs{display:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 #errbar{position:fixed;left:8px;right:8px;top:calc(var(--sat) + 4px);z-index:400;background:#b3261e;color:#fff;font-size:12px;padding:8px 10px;border-radius:8px}#errbar[hidden]{display:none}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;margin-top:10px}.chk input{width:20px;height:20px;accent-color:var(--g)}

@@ -146,7 +146,7 @@ A.addCourse = () => openSheet(`<h3>Add course</h3><label class="field"><span>Cou
   <div class="row"><button class="btn" data-act="closeSheet">Cancel</button><button class="btn primary" data-act="addCourseYes">Add</button></div>`);
 A.addCourseYes = () => {
   const name = $('#newCourse').value.trim(); if (!name) return;
-  const c = { id: uid(), name, tees: [{ name: 'White', color: '#ffffff', slope: 113, rating: 70.0 }], holes: blankHoles() };
+  const c = { id: uid(), name, teesDefault: true, tees: [{ name: 'White', color: '#ffffff', slope: 113, rating: 70.0 }], holes: blankHoles() };
   S.courses.push(c); save(); closeSheet(); UI.courseId = c.id; rerender();
 };
 
@@ -160,6 +160,7 @@ function renderCourseDetail(c) {
       <button class="x" data-act="delTee" data-i="${i}" aria-label="Remove tee">×</button></div>`).join('')}
     <div class="teeedit hdr"><span></span><span class="name">Name</span><span>Slope</span><span>Rating</span><span></span></div>
     <button class="btn small" data-act="addTee">+ Add tee</button></div>
+    ${importCard(c)}
     <div class="card"><div class="label">Holes</div><p class="muted small">Tap a hole to map it. Green = mapped.</p>
     <div class="holegrid">${c.holes.map(hl => `<button class="${hl.tee && hl.center ? 'done' : ''}" data-act="editHole" data-n="${hl.n}"><b>${hl.n}</b><small>Par ${hl.par}</small></button>`).join('')}</div></div>
     <div class="card"><div class="label">Offline maps</div><p class="muted small">Course cell coverage can be poor. Save the map pictures for mapped holes to this phone while you're on Wi-Fi.</p>
@@ -170,6 +171,7 @@ function renderCourseDetail(c) {
 CHG.teeField = el => {
   const c = courseById(UI.courseId), t = c.tees[+el.dataset.i], f = el.dataset.f;
   if (f === 'name') t.name = el.value.trim() || t.name; else { const v = num(el.value); if (v != null) t[f] = v; }
+  c.teesDefault = false;
   save();
 };
 A.addTee = () => { const c = courseById(UI.courseId); c.tees.push({ name: 'New tee', color: '#888888', slope: 113, rating: 70 }); save(); rerender(); };

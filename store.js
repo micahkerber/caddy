@@ -30,6 +30,7 @@ function seed() {
   greatwood.holes[0].hcp = 15;
   const cinco = {
     id: uid(), name: 'Cinco Ranch Golf Club',
+    teesDefault: true,
     tees: [{ name: 'White', color: '#ffffff', slope: 113, rating: 70.0 }],
     holes: blankHoles()
   };
@@ -49,6 +50,7 @@ function migrate(o) {
   o.settings = Object.assign({ player: 'Micah Kerber', hcpIndex: 8, blendK: 3 }, o.settings);
   o.rounds = o.rounds || [];
   o.courses = o.courses || [];
+  o.courses.forEach(c => { if (c.teesDefault === undefined) c.teesDefault = c.tees.length === 1 && c.tees[0].slope === 113 && c.tees[0].rating === 70; });
   o.bag = (o.bag && o.bag.length) ? o.bag : DEFAULT_BAG;
   return o;
 }

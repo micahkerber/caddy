@@ -1,7 +1,7 @@
 /* Offline support: app files load from cache, and map tiles you have viewed are kept. */
-const APP = 'caddy-app-v2';
+const APP = 'caddy-app-v3';
 const TILES = 'caddy-tiles-v1';
-const FILES = ['./', 'index.html', 'styles.css', 'lib.js', 'store.js', 'app.js', 'hole.js', 'boot.js', 'manifest.webmanifest',
+const FILES = ['./', 'index.html', 'styles.css', 'lib.js', 'store.js', 'app.js', 'hole.js', 'osm.js', 'import.js', 'boot.js', 'manifest.webmanifest',
   'vendor/leaflet.js', 'vendor/leaflet.css', 'vendor/images/layers.png', 'vendor/images/marker-icon.png', 'icons/icon-192.png', 'icons/icon-180.png'];
 
 self.addEventListener('install', e => {

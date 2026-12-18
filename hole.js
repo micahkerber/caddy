@@ -373,7 +373,7 @@ A.editDone = () => {
   if (curRound()) { HS.mode = 'play'; drawHole(); renderChrome(); refresh(); fetchEnv(); }
   else closeHole();
 };
-A.parStep = el => { const h = curHole(); h.par = Math.min(6, Math.max(3, h.par + (+el.dataset.d))); save(); renderEdit(); };
+A.parStep = el => { const h = curHole(); h.par = Math.min(6, Math.max(3, h.par + (+el.dataset.d))); h.parSet = true; save(); renderEdit(); };
 CHG.holeHcp = el => { const v = num(el.value); curHole().hcp = v && v >= 1 && v <= 18 ? Math.round(v) : null; save(); };
 A.autoFB = () => {
   const h = curHole(); if (!h.tee || !h.center) return;
