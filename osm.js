@@ -130,9 +130,9 @@
   }
 
   function query(name, around) {
-    const head = '[out:json][timeout:40];';
-    const feats = a => `(way["golf"="hole"]${a};way["golf"="green"]${a};way["golf"="bunker"]${a};relation["golf"="bunker"]${a};way["golf"="water_hazard"]${a};way["golf"="lateral_water_hazard"]${a};way["natural"="water"]${a};relation["natural"="water"]${a};);out geom;`;
-    if (around) return head + feats(`(around:2200,${around.lat.toFixed(5)},${around.lng.toFixed(5)})`);
+    const head = '[out:json][timeout:25];';
+    const feats = a => `(way["golf"="hole"]${a};way["golf"="green"]${a};way["golf"="bunker"]${a};relation["golf"="bunker"]${a};way["golf"="water_hazard"]${a};way["golf"="lateral_water_hazard"]${a};way["natural"="water"]${a};);out geom;`;
+    if (around) return head + feats(`(around:1800,${around.lat.toFixed(5)},${around.lng.toFixed(5)})`);
     const n = coreName(name).replace(/"/g, '');
     return head + `(way["leisure"="golf_course"]["name"~"${n}",i];relation["leisure"="golf_course"]["name"~"${n}",i];)->.c;.c map_to_area->.a;` + feats('(area.a)');
   }

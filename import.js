@@ -1,6 +1,6 @@
 /* Course import: OpenStreetMap for hole shapes (free), OpenGolfAPI for par, handicap and tee ratings (free, best effort). */
 UI.impMode = 'name';
-const OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
+const OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
 const TEE_COLORS = { red: '#e8566a', white: '#ffffff', blue: '#4a4cf5', black: '#111111', gold: '#d4a72c', green: '#2f7a3a', yellow: '#f6c744', silver: '#aab0b6', orange: '#f08a24' };
 
 function importCard(c) {
@@ -13,17 +13,28 @@ function importCard(c) {
 A.impMode = el => { UI.impMode = el.dataset.k; rerender(); };
 
 async function overpass(q) {
-  let last;
-  for (const url of OVERPASS) {
-    try {
-      const ctrl = new AbortController(), t = setTimeout(() => ctrl.abort(), 45000);
-      const r = await fetch(url + '?data=' + encodeURIComponent(q), { signal: ctrl.signal });
-      clearTimeout(t);
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      return await r.json();
-    } catch (e) { last = e; }
-  }
-  throw last;
+  // ask every server at once and take the first good answer
+  const ctrls = [], errs = [];
+  const tries = OVERPASS.map(url => new Promise((res, rej) => {
+    const ctrl = new AbortController(); ctrls.push(ctrl);
+    const t = setTimeout(() => ctrl.abort(), 35000);
+    fetch(url, { method: 'POST', body: 'data=' + encodeURIComponent(q), headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, signal: ctrl.signal })
+      .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(j => { clearTimeout(t); res(j); })
+      .catch(e => { clearTimeout(t); errs.push(url.split('/')[2] + ': ' + (e && e.name === 'AbortError' ? 'timed out' : (e && e.message) || e)); rej(e); });
+  }));
+  try { const j = await Promise.any(tries); ctrls.forEach(c => c.abort()); return j; }
+  catch (e) { throw new Error(errs.join(' | ')); }
+}
+/* Find the course's spot on the map first: a cheap lookup that makes the big query much lighter. */
+async function geocode(name) {
+  try {
+    const r = await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=5&q=' + encodeURIComponent(name));
+    if (!r.ok) return null;
+    const list = await r.json();
+    const hit = list.find(x => /golf/i.test((x.type || '') + (x.class || '') + (x.display_name || ''))) || null;
+    return hit ? { lat: +hit.lat, lng: +hit.lon } : null;
+  } catch (e) { return null; }
 }
 const getPos = () => new Promise((res, rej) => {
   if (!navigator.geolocation) return rej(new Error('no gps'));
@@ -89,8 +100,9 @@ A.importCourse = async el => {
       msg.textContent = 'Getting your location…';
       try { around = await getPos(); } catch (e) { msg.textContent = 'Could not get your location. Allow Location for this site, then try again.'; return; }
     }
-    msg.textContent = 'Searching OpenStreetMap…';
-    parsed = OSM.parse(await overpass(OSM.query(c.name, around)));
+    if (!around) { msg.textContent = 'Locating the course…'; around = await geocode(c.name); }
+    const t0 = Date.now(); const tick = setInterval(() => { msg.textContent = 'Searching OpenStreetMap… ' + Math.round((Date.now() - t0) / 1000) + 's (up to 35s)'; }, 1000); msg.textContent = 'Searching OpenStreetMap…';
+    try { parsed = OSM.parse(await overpass(OSM.query(c.name, around))); } finally { clearInterval(tick); }
     if (!parsed.holes.length && !around) {
       msg.textContent = 'Not found by name. Trying near your location…';
       try { around = await getPos(); parsed = OSM.parse(await overpass(OSM.query(c.name, around))); } catch (e) { /* fall through to the not-found message */ }
@@ -120,6 +132,6 @@ A.importCourse = async el => {
       <button class="btn primary wide sp" data-act="closeSheet">Review holes</button>`);
     rerender();
   } catch (e) {
-    msg.textContent = 'Import failed: ' + (e && e.name === 'AbortError' ? 'the request timed out.' : 'could not reach OpenStreetMap. Check your connection and try again.');
+    msg.textContent = 'Import failed (' + ((e && e.message) || e) + '). Try again in a minute, or use "Use my location" on the course.';
   } finally { el.disabled = false; }
 };
